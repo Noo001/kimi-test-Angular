@@ -1,0 +1,45 @@
+<div class="flex items-center justify-between mt-4">
+  <div class="flex items-center gap-2">
+    <span class="text-sm text-gray-600">На странице:</span>
+    <select
+      [value]="perPage()"
+      (change)="onPerPageChange($any($event.target).value)"
+      class="px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+    >
+      @for (opt of perPageOptions; track opt) {
+        <option [value]="opt">{{ opt }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="flex items-center gap-1">
+    <button
+      (click)="goToPage(page() - 1)"
+      [disabled]="page() === 1"
+      class="px-3 py-1 rounded border border-gray-300 text-sm hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      Назад
+    </button>
+
+    @for (p of pages; track p) {
+      <button
+        (click)="goToPage(p)"
+        [class.bg-blue-600]="p === page()"
+        [class.text-white]="p === page()"
+        [class.bg-white]="p !== page()"
+        [class.text-gray-700]="p !== page()"
+        class="px-3 py-1 rounded border border-gray-300 text-sm hover:bg-gray-100"
+      >
+        {{ p }}
+      </button>
+    }
+
+    <button
+      (click)="goToPage(page() + 1)"
+      [disabled]="page() === totalPages()"
+      class="px-3 py-1 rounded border border-gray-300 text-sm hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      Вперёд
+    </button>
+  </div>
+</div>

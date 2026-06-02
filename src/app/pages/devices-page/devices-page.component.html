@@ -1,0 +1,46 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-900">Сетевые устройства</h1>
+    <button
+      (click)="generateMassive()"
+      class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 text-sm font-medium transition-colors"
+    >
+      Сгенерировать много строк
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="flex items-center justify-center py-12">
+      <div class="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+      <span class="ml-3 text-gray-600">Загрузка данных...</span>
+    </div>
+  } @else if (error()) {
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-4">
+      {{ error() }}
+    </div>
+  } @else {
+    <app-device-filters (filterChange)="onFilterChange($event)" />
+
+    <app-device-table
+      [devices]="paginatedDevices()"
+      [sortColumn]="sortColumn"
+      [sortDirection]="sortDirection"
+      (sort)="onSort($event)"
+      (openDevice)="onOpenDevice($event)"
+    />
+
+    <app-pagination
+      [page]="page()"
+      [totalPages]="totalPages()"
+      [perPage]="perPage()"
+      (pageChange)="onPageChange($event)"
+      (perPageChange)="onPerPageChange($event)"
+    />
+  }
+</div>
+
+<app-device-modal
+  [device]="selectedDevice()"
+  (close)="onCloseModal()"
+  (save)="onSaveDevice($event)"
+/>
