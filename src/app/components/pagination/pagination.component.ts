@@ -8,12 +8,10 @@ import { Component, input, output } from '@angular/core';
 export class PaginationComponent {
   page = input.required<number>();
   totalPages = input.required<number>();
+  totalFiltered = input.required<number>();
   perPage = input.required<number>();
 
   pageChange = output<number>();
-  perPageChange = output<number>();
-
-  readonly perPageOptions = [10, 25, 50, 100];
 
   get pages(): number[] {
     const total = this.totalPages();
@@ -35,9 +33,5 @@ export class PaginationComponent {
     if (p >= 1 && p <= this.totalPages() && p !== this.page()) {
       this.pageChange.emit(p);
     }
-  }
-
-  onPerPageChange(value: string): void {
-    this.perPageChange.emit(Number(value));
   }
 }

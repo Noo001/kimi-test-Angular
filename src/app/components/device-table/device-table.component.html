@@ -1,50 +1,64 @@
-<div class="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+<div class="overflow-x-auto">
   <table class="min-w-full text-sm text-left">
-    <thead class="bg-gray-50 text-gray-700 uppercase text-xs font-semibold">
-      <tr>
+    <thead>
+      <tr class="border-b border-gray-100">
         @for (col of columns; track col.key) {
           <th
-            class="px-4 py-3 cursor-pointer select-none hover:bg-gray-100 transition-colors"
+            class="px-4 py-3 cursor-pointer select-none text-gray-400 font-normal text-xs uppercase tracking-wide"
             (click)="onSort(col.key)"
           >
             <div class="flex items-center gap-1">
               <span>{{ col.label }}</span>
-              <span class="text-gray-400">{{ sortIcon(col.key) }}</span>
+              <svg
+                class="w-3 h-3 transition-transform"
+                [class.rotate-180]="sortColumn() === col.key && sortDirection() === 'desc'"
+                [class.text-gray-800]="sortColumn() === col.key"
+                [class.text-gray-300]="sortColumn() !== col.key"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 15l7-7 7 7"
+                />
+              </svg>
             </div>
           </th>
         }
-        <th class="px-4 py-3">Действия</th>
       </tr>
     </thead>
-    <tbody class="divide-y divide-gray-100">
+    <tbody class="divide-y divide-gray-50">
       @for (device of devices(); track device.id) {
-        <tr class="hover:bg-gray-50 transition-colors">
-          <td class="px-4 py-3">
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700">
-              {{ getTypeLabel(device.type) }}
+        <tr
+          class="hover:bg-gray-50/50 transition-colors cursor-pointer"
+          (click)="onOpen(device)"
+        >
+          <td class="px-4 py-3.5 text-gray-700">
+            {{ getTypeLabel(device.type) }}
+          </td>
+          <td class="px-4 py-3.5 text-gray-900 font-medium">
+            {{ device.name }}
+          </td>
+          <td class="px-4 py-3.5 text-gray-700 font-mono">
+            {{ device.ip }}
+          </td>
+          <td class="px-4 py-3.5">
+            <span
+              class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ getStatusClass(device.status) }}"
+            >
+              {{ getStatusLabel(device.status) }}
             </span>
           </td>
-          <td class="px-4 py-3 font-medium text-gray-900">{{ device.name }}</td>
-          <td class="px-4 py-3 font-mono text-gray-600">{{ device.ip }}</td>
-          <td class="px-4 py-3">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full {{ getStatusDotClass(device.status) }}"></span>
-              <span class="text-gray-700">{{ getStatusLabel(device.status) }}</span>
-            </div>
-          </td>
-          <td class="px-4 py-3 text-gray-600">{{ device.lastSeen | date: 'dd.MM.yyyy HH:mm' }}</td>
-          <td class="px-4 py-3">
-            <button
-              (click)="onOpen(device)"
-              class="text-blue-600 hover:text-blue-800 text-sm font-medium"
-            >
-              Подробнее
-            </button>
+          <td class="px-4 py-3.5 text-gray-500">
+            {{ device.lastSeen | date: 'dd MMM yyyy, HH:mm' }}
           </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="6" class="px-4 py-8 text-center text-gray-500">
+          <td colspan="5" class="px-4 py-12 text-center text-gray-400">
             Устройства не найдены
           </td>
         </tr>

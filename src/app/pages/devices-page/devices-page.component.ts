@@ -24,6 +24,7 @@ export class DevicesPageComponent implements OnInit, OnDestroy {
   readonly error = this.deviceService.error;
   readonly paginatedDevices = this.deviceService.paginatedDevices;
   readonly totalPages = this.deviceService.totalPages;
+  readonly totalFiltered = this.deviceService.totalFiltered;
   readonly page = computed(() => this.deviceService.pagination().page);
   readonly perPage = computed(() => this.deviceService.pagination().perPage);
   readonly sortConfig = this.deviceService.sort;

@@ -20,10 +20,10 @@ export class DeviceTableComponent {
 
   readonly columns: { key: SortColumn; label: string }[] = [
     { key: 'type', label: 'Тип' },
-    { key: 'name', label: 'Имя' },
+    { key: 'name', label: 'Имя т' },
     { key: 'ip', label: 'IP-адрес' },
     { key: 'status', label: 'Статус' },
-    { key: 'lastSeen', label: 'Последнее появление' },
+    { key: 'lastSeen', label: 'Последняя активность т' },
   ];
 
   onSort(column: SortColumn): void {
@@ -34,27 +34,27 @@ export class DeviceTableComponent {
     this.openDevice.emit(device);
   }
 
-  getStatusDotClass(status: DeviceStatus): string {
+  getStatusClass(status: DeviceStatus): string {
     switch (status) {
       case 'online':
-        return 'bg-green-500';
+        return 'bg-green-50 text-green-600';
       case 'offline':
-        return 'bg-red-500';
+        return 'bg-gray-100 text-gray-600';
       case 'warning':
-        return 'bg-yellow-500';
+        return 'bg-orange-50 text-orange-500';
       default:
-        return 'bg-gray-400';
+        return 'bg-gray-100 text-gray-600';
     }
   }
 
   getStatusLabel(status: DeviceStatus): string {
     switch (status) {
       case 'online':
-        return 'В сети';
+        return 'Онлайн';
       case 'offline':
-        return 'Не в сети';
+        return 'Оффлайн';
       case 'warning':
-        return 'Предупреждение';
+        return 'Ошибка';
       default:
         return status;
     }
@@ -71,10 +71,5 @@ export class DeviceTableComponent {
       default:
         return type;
     }
-  }
-
-  sortIcon(column: SortColumn): string {
-    if (this.sortColumn() !== column) return '⇅';
-    return this.sortDirection() === 'asc' ? '↑' : '↓';
   }
 }

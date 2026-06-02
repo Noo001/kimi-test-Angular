@@ -1,24 +1,17 @@
-<div class="flex items-center justify-between mt-4">
-  <div class="flex items-center gap-2">
-    <span class="text-sm text-gray-600">На странице:</span>
-    <select
-      [value]="perPage()"
-      (change)="onPerPageChange($any($event.target).value)"
-      class="px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-    >
-      @for (opt of perPageOptions; track opt) {
-        <option [value]="opt">{{ opt }}</option>
-      }
-    </select>
+<div class="flex items-center justify-between mt-4 px-1">
+  <div class="text-sm text-gray-400">
+    {{ totalFiltered() }} устройств · стр. {{ page() }} из {{ totalPages() }}
   </div>
 
-  <div class="flex items-center gap-1">
+  <div class="flex items-center gap-1.5">
     <button
       (click)="goToPage(page() - 1)"
       [disabled]="page() === 1"
-      class="px-3 py-1 rounded border border-gray-300 text-sm hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+      class="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
     >
-      Назад
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
     </button>
 
     @for (p of pages; track p) {
@@ -26,9 +19,9 @@
         (click)="goToPage(p)"
         [class.bg-blue-600]="p === page()"
         [class.text-white]="p === page()"
-        [class.bg-white]="p !== page()"
-        [class.text-gray-700]="p !== page()"
-        class="px-3 py-1 rounded border border-gray-300 text-sm hover:bg-gray-100"
+        [class.text-gray-600]="p !== page()"
+        [class.hover:bg-gray-100]="p !== page()"
+        class="w-8 h-8 flex items-center justify-center rounded-full text-sm font-medium transition-colors"
       >
         {{ p }}
       </button>
@@ -37,9 +30,11 @@
     <button
       (click)="goToPage(page() + 1)"
       [disabled]="page() === totalPages()"
-      class="px-3 py-1 rounded border border-gray-300 text-sm hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+      class="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
     >
-      Вперёд
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
     </button>
   </div>
 </div>
